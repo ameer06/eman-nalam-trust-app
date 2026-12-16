@@ -45,12 +45,31 @@ export const Layout: React.FC<{
     signOut,
   } = useAdmin();
 
+  const displayAdminName =
+    isLiveBackend || adminName !== 'Haji Abdul Rahman'
+      ? adminName
+      : t('brand.adminDisplayName');
+
   return (
     <div className="app-shell">
       <aside className="sidebar">
-        <div className="brand-box">
-          <h2 className="brand-title">{t('brand.title')} • ஈமான் நலம்</h2>
-          <p className="brand-sub">{t('brand.subtitle')}</p>
+        <div className="brand-box" style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <img
+            src="/icon.png"
+            alt="EMAN NALAM Crest"
+            style={{
+              width: 38,
+              height: 38,
+              borderRadius: 10,
+              border: '1.5px solid var(--gold-500)',
+              objectFit: 'cover',
+              flexShrink: 0,
+            }}
+          />
+          <div>
+            <h2 className="brand-title">{t('brand.title')} • {t('brand.tamilName')}</h2>
+            <p className="brand-sub">{t('brand.subtitle')}</p>
+          </div>
         </div>
 
         <nav className="nav-list">
@@ -66,16 +85,21 @@ export const Layout: React.FC<{
           ))}
         </nav>
 
-        <div style={{ marginTop: 16, fontSize: 12, color: 'var(--gold-200)' }}>
-          {adminName}
+        <div className="sidebar-profile">
+          <div className="sidebar-greeting">{t('brand.greeting')}</div>
+          <div className="sidebar-name">{displayAdminName}</div>
+          <div className="sidebar-role">{t('brand.roleBadge')}</div>
         </div>
       </aside>
 
       <div className="main-area">
         <header className="topbar">
           <div className="topbar-left">
+            <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--emerald-700)' }}>
+              {t('brand.greeting')}, {displayAdminName}
+            </div>
             <h1>{t(`nav.${activeTab}`)}</h1>
-            <p>{t('brand.subtitle')}</p>
+            <p>{t('brand.roleBadge')}</p>
           </div>
 
           <div className="topbar-actions">

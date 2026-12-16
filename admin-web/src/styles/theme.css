@@ -372,18 +372,232 @@ th {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
-  background: linear-gradient(135deg, var(--emerald-900), var(--emerald-700));
+  padding: 24px 16px;
+  background: radial-gradient(circle at top right, #0f6b4e 0%, #0a4d38 45%, #073b2b 100%);
 }
 
 .auth-card {
-  background: var(--white);
-  border-radius: var(--radius-lg);
-  padding: 32px;
+  background: var(--ivory);
+  border-radius: 24px;
   width: 100%;
-  max-width: 420px;
-  border-top: 4px solid var(--gold-500);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+  max-width: 460px;
+  overflow: hidden;
+  border: 1px solid rgba(239, 224, 185, 0.25);
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.34);
+}
+
+.auth-hero {
+  position: relative;
+  background: linear-gradient(155deg, var(--emerald-800) 0%, var(--emerald-900) 100%);
+  color: var(--white);
+  padding: 20px 24px 26px;
+  border-bottom: 3px solid var(--gold-500);
+  border-bottom-left-radius: 24px;
+  border-bottom-right-radius: 24px;
+  overflow: hidden;
+}
+
+.auth-hero-ornament {
+  position: absolute;
+  right: -14px;
+  top: -8px;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.auth-hero-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.auth-status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(239, 224, 185, 0.28);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gold-200);
+}
+
+.auth-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--gold-500);
+}
+
+.auth-status-dot.live {
+  background: #4ade80;
+}
+
+.auth-lang-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(239, 224, 185, 0.35);
+  color: var(--white);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.auth-hero-brand {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.auth-crest {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  border: 2px solid var(--gold-500);
+  background: var(--emerald-900);
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+}
+
+.auth-greeting {
+  margin: 0 0 2px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold-200);
+}
+
+.auth-hero-title {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  color: var(--white);
+}
+
+.auth-hero-sub {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.auth-body {
+  padding: 20px 24px 24px;
+}
+
+.auth-mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  background: var(--slate-100);
+  border: 1px solid var(--slate-200);
+  border-radius: 12px;
+  padding: 4px;
+  margin-bottom: 16px;
+}
+
+.auth-mode-btn {
+  border: none;
+  border-radius: 9px;
+  padding: 8px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--slate-500);
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.auth-mode-btn.active {
+  background: var(--emerald-700);
+  color: var(--white);
+  box-shadow: 0 2px 8px rgba(15, 107, 78, 0.25);
+}
+
+.auth-identity-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--white);
+  border: 1px solid var(--emerald-100);
+  border-left: 4px solid var(--gold-500);
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-card);
+}
+
+.auth-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: var(--emerald-100);
+  color: var(--emerald-800);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 16px;
+  flex-shrink: 0;
+  border: 1px solid rgba(15, 107, 78, 0.18);
+}
+
+.auth-password-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.auth-eye-btn {
+  position: absolute;
+  right: 10px;
+  background: transparent;
+  border: none;
+  color: var(--slate-500);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+}
+
+.sidebar-profile {
+  margin-top: 16px;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(239, 224, 185, 0.22);
+}
+
+.sidebar-greeting {
+  font-size: 11px;
+  color: var(--gold-200);
+  font-weight: 600;
+}
+
+.sidebar-name {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--white);
+  margin-top: 2px;
+}
+
+.sidebar-role {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.78);
+  margin-top: 2px;
 }
 
 @media (max-width: 960px) {

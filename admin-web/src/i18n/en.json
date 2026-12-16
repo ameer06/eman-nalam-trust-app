@@ -1,6 +1,11 @@
 {
   "brand": {
     "title": "EMAN NALAM",
+    "tamilName": "ஈமான் நலம்",
+    "greeting": "Assalamu Alaikum",
+    "roleBadge": "Trust Administrator • EM-ADM-001",
+    "adminDisplayName": "Haji Abdul Rahman",
+    "adminCity": "Chennai Central",
     "subtitle": "Emaniya Mottukal Admin Portal",
     "protoBadge": "Prototype Mode • Sample Data",
     "liveBadge": "Connected • Spring Boot API"
@@ -29,10 +34,15 @@
   "auth": {
     "title": "Trust Administrator Sign In",
     "subtitle": "Access Emaniya Mottukal operations, approvals, and financial transparency.",
+    "modeLabel": "Connection Mode",
+    "modeProto": "Prototype Demo",
+    "modeLive": "Live API",
+    "protoCardLabel": "DEMO ADMINISTRATOR ACCOUNT",
+    "protoHint": "Instant offline prototype access with full sample data, Tamil/English switch, and analytics.",
     "email": "Administrator Email",
     "password": "Password",
     "signInLive": "Sign In via API",
-    "signInProto": "Enter Prototype Admin Portal",
+    "signInProto": "Continue as Haji Abdul Rahman",
     "error": "Invalid credentials or backend unavailable."
   },
   "dashboard": {
