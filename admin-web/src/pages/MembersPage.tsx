@@ -83,7 +83,7 @@ export const MembersPage: React.FC = () => {
           </div>
 
           <div className="table-wrap">
-            <table>
+            <table className="responsive-table">
               <thead>
                 <tr>
                   <th>Code</th>
@@ -97,16 +97,18 @@ export const MembersPage: React.FC = () => {
               <tbody>
                 {filtered.map((m) => (
                   <tr key={m.id}>
-                    <td>{m.membershipCode}</td>
-                    <td>
-                      <strong>{m.fullName}</strong>
-                      <div style={{ fontSize: 12, color: 'var(--slate-500)' }}>
-                        {m.email}
+                    <td data-label="Code">{m.membershipCode}</td>
+                    <td data-label="Member">
+                      <div>
+                        <strong>{m.fullName}</strong>
+                        <div style={{ fontSize: 12, color: 'var(--slate-500)' }}>
+                          {m.email}
+                        </div>
                       </div>
                     </td>
-                    <td>{m.role}</td>
-                    <td>{m.city}</td>
-                    <td>
+                    <td data-label="Role">{m.role}</td>
+                    <td data-label="Chapter">{m.city}</td>
+                    <td data-label="Status">
                       <span
                         className={`badge ${
                           m.status === 'VERIFIED' ? 'badge-success' : 'badge-warning'
@@ -115,7 +117,7 @@ export const MembersPage: React.FC = () => {
                         {m.status}
                       </span>
                     </td>
-                    <td>
+                    <td data-label="Action" className="td-actions">
                       {m.status === 'PENDING' ? (
                         <button
                           className="btn btn-primary"

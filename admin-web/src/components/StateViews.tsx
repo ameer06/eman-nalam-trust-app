@@ -52,10 +52,8 @@ export const StateSwitch: React.FC<{
 }> = ({ value, onChange }) => {
   const { t } = useTranslation();
   return (
-    <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
-      <span style={{ fontSize: 12, color: 'var(--slate-500)' }}>
-        {t('common.previewState')}:
-      </span>
+    <div className="state-switch">
+      <span className="state-switch-label">{t('common.previewState')}:</span>
       {(['ready', 'loading', 'empty', 'error'] as ViewState[]).map((st) => (
         <button
           key={st}

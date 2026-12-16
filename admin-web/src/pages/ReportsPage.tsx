@@ -80,7 +80,7 @@ export const ReportsPage: React.FC = () => {
         </div>
       </div>
 
-      <div className="charts-grid" style={{ gridTemplateColumns: '1fr 1fr' }}>
+      <div className="charts-grid charts-grid-equal">
         <div className="card">
           <h3 style={{ marginTop: 0 }}>{t('dashboard.monthlyChartTitle')}</h3>
           <div style={{ width: '100%', height: 290 }}>

@@ -19,7 +19,7 @@ export const WelfarePage: React.FC = () => {
       <StateContainer state={viewState} onRetry={() => setViewState('ready')}>
         <div className="card">
           <div className="table-wrap">
-            <table>
+            <table className="responsive-table">
               <thead>
                 <tr>
                   <th>Case</th>
@@ -33,16 +33,18 @@ export const WelfarePage: React.FC = () => {
               <tbody>
                 {welfare.map((w) => (
                   <tr key={w.id}>
-                    <td>
-                      <strong>{w.title}</strong>
-                      <div style={{ fontSize: 12, color: 'var(--slate-500)' }}>
-                        {w.caseCode} • {w.city}
+                    <td data-label="Case">
+                      <div>
+                        <strong>{w.title}</strong>
+                        <div style={{ fontSize: 12, color: 'var(--slate-500)' }}>
+                          {w.caseCode} • {w.city}
+                        </div>
                       </div>
                     </td>
-                    <td>{w.applicantName}</td>
-                    <td>{w.category}</td>
-                    <td>₹{w.requestedInr.toLocaleString('en-IN')}</td>
-                    <td>
+                    <td data-label="Applicant">{w.applicantName}</td>
+                    <td data-label="Category">{w.category}</td>
+                    <td data-label="Requested">₹{w.requestedInr.toLocaleString('en-IN')}</td>
+                    <td data-label="Status">
                       <span
                         className={`badge ${
                           w.status === 'DISBURSED' || w.status === 'APPROVED'
@@ -55,7 +57,7 @@ export const WelfarePage: React.FC = () => {
                         {w.status}
                       </span>
                     </td>
-                    <td>
+                    <td data-label="Workflow" className="td-actions">
                       <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
                         <button
                           className="btn"

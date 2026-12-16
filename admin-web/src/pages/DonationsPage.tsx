@@ -36,7 +36,7 @@ export const DonationsPage: React.FC = () => {
             <h2>Recent Donations Ledger</h2>
           </div>
           <div className="table-wrap">
-            <table>
+            <table className="responsive-table">
               <thead>
                 <tr>
                   <th>Receipt</th>
@@ -50,14 +50,14 @@ export const DonationsPage: React.FC = () => {
               <tbody>
                 {donations.map((d) => (
                   <tr key={d.id}>
-                    <td>{d.receiptNo}</td>
-                    <td>
+                    <td data-label="Receipt">{d.receiptNo}</td>
+                    <td data-label="Donor">
                       <strong>{d.donorName}</strong>
                     </td>
-                    <td>{d.fundTitle}</td>
-                    <td>₹{d.amountInr.toLocaleString('en-IN')}</td>
-                    <td>{d.date}</td>
-                    <td>{d.method}</td>
+                    <td data-label="Fund">{d.fundTitle}</td>
+                    <td data-label="Amount">₹{d.amountInr.toLocaleString('en-IN')}</td>
+                    <td data-label="Date">{d.date}</td>
+                    <td data-label="Method">{d.method}</td>
                   </tr>
                 ))}
               </tbody>

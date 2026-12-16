@@ -19,7 +19,7 @@ export const SubscriptionsPage: React.FC = () => {
       <StateContainer state={viewState} onRetry={() => setViewState('ready')}>
         <div className="card">
           <div className="table-wrap">
-            <table>
+            <table className="responsive-table">
               <thead>
                 <tr>
                   <th>Member</th>
@@ -34,17 +34,19 @@ export const SubscriptionsPage: React.FC = () => {
               <tbody>
                 {subscriptions.map((s) => (
                   <tr key={s.id}>
-                    <td>
-                      <strong>{s.memberName}</strong>
-                      <div style={{ fontSize: 12, color: 'var(--slate-500)' }}>
-                        {s.memberCode}
+                    <td data-label="Member">
+                      <div>
+                        <strong>{s.memberName}</strong>
+                        <div style={{ fontSize: 12, color: 'var(--slate-500)' }}>
+                          {s.memberCode}
+                        </div>
                       </div>
                     </td>
-                    <td>{s.period}</td>
-                    <td>{s.plan}</td>
-                    <td>₹{s.amountInr.toLocaleString('en-IN')}</td>
-                    <td>{s.paidDate ?? s.dueDate}</td>
-                    <td>
+                    <td data-label="Period">{s.period}</td>
+                    <td data-label="Plan">{s.plan}</td>
+                    <td data-label="Amount">₹{s.amountInr.toLocaleString('en-IN')}</td>
+                    <td data-label="Due / Paid">{s.paidDate ?? s.dueDate}</td>
+                    <td data-label="Status">
                       <span
                         className={`badge ${
                           s.status === 'PAID'
@@ -57,7 +59,7 @@ export const SubscriptionsPage: React.FC = () => {
                         {s.status}
                       </span>
                     </td>
-                    <td>
+                    <td data-label="Action" className="td-actions">
                       {s.status !== 'PAID' ? (
                         <button
                           className="btn btn-primary"

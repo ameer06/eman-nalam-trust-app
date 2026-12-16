@@ -106,17 +106,14 @@ export const DashboardPage: React.FC = () => {
 
         <DashboardCharts subscriptions={subscriptions} welfare={welfare} />
 
-        <div
-          className="charts-grid"
-          style={{ gridTemplateColumns: '1.35fr 1fr', marginBottom: 0 }}
-        >
+        <div className="charts-grid charts-grid-wide">
           {/* Pending Approvals */}
           <div className="card">
             <div className="section-header">
               <h2>{t('dashboard.pendingApprovals')}</h2>
             </div>
             <div className="table-wrap">
-              <table>
+              <table className="responsive-table">
                 <thead>
                   <tr>
                     <th>Type</th>
@@ -129,15 +126,17 @@ export const DashboardPage: React.FC = () => {
                 <tbody>
                   {pendingMembers.map((m) => (
                     <tr key={m.id}>
-                      <td>Member</td>
-                      <td>
-                        <strong>{m.fullName}</strong> ({m.membershipCode})
+                      <td data-label="Type">Member</td>
+                      <td data-label="Name / Case">
+                        <span>
+                          <strong>{m.fullName}</strong> ({m.membershipCode})
+                        </span>
                       </td>
-                      <td>{m.city}</td>
-                      <td>
+                      <td data-label="Chapter">{m.city}</td>
+                      <td data-label="Status">
                         <span className="badge badge-warning">{m.status}</span>
                       </td>
-                      <td>
+                      <td data-label="Action" className="td-actions">
                         <button
                           className="btn btn-primary"
                           onClick={() => verifyMember(m.id)}
@@ -149,15 +148,17 @@ export const DashboardPage: React.FC = () => {
                   ))}
                   {pendingWelfareList.map((w) => (
                     <tr key={w.id}>
-                      <td>Welfare</td>
-                      <td>
-                        <strong>{w.title}</strong> ({w.caseCode})
+                      <td data-label="Type">Welfare</td>
+                      <td data-label="Name / Case">
+                        <span>
+                          <strong>{w.title}</strong> ({w.caseCode})
+                        </span>
                       </td>
-                      <td>{w.city}</td>
-                      <td>
+                      <td data-label="Chapter">{w.city}</td>
+                      <td data-label="Status">
                         <span className="badge badge-info">{w.status}</span>
                       </td>
-                      <td>
+                      <td data-label="Action" className="td-actions">
                         <button
                           className="btn btn-primary"
                           onClick={() => updateWelfareStatus(w.id, 'APPROVED')}
