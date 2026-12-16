@@ -606,18 +606,113 @@ th {
   }
   .sidebar {
     width: 100%;
+    padding: 12px 14px 10px;
     border-right: none;
-    border-bottom: 3px solid var(--gold-500);
+    border-bottom: 2px solid var(--gold-500);
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    box-shadow: 0 4px 14px rgba(7, 59, 43, 0.16);
+  }
+  .brand-box {
+    padding: 0 0 10px;
+    margin-bottom: 10px;
+  }
+  .brand-title {
+    font-size: 15px;
+  }
+  .brand-sub {
+    font-size: 11px;
   }
   .nav-list {
     flex-direction: row;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 6px;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .nav-list::-webkit-scrollbar {
+    display: none;
   }
   .nav-btn {
     width: auto;
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 7px 11px;
+    font-size: 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+  }
+  .nav-btn.active {
+    box-shadow: 0 0 0 1px var(--gold-500);
+  }
+  .sidebar-profile {
+    display: none;
+  }
+  .topbar {
+    padding: 12px 14px;
+    gap: 10px;
+  }
+  .topbar-left h1 {
+    font-size: 17px;
+  }
+  .topbar-left p {
+    font-size: 11.5px;
+  }
+  .topbar-actions {
+    width: 100%;
+    gap: 6px;
+  }
+  .topbar-actions .proto-pill {
+    font-size: 11px;
+    padding: 4px 9px;
+  }
+  .topbar-actions .btn {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+  .page-content {
+    padding: 14px 14px 32px;
+  }
+  .card {
+    padding: 14px;
   }
   .charts-grid {
     grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .kpi-value {
+    font-size: 19px;
+  }
+  .toolbar .input,
+  .toolbar .select {
+    width: 100%;
+  }
+  .auth-wrap {
+    padding: 12px;
+  }
+  .auth-hero {
+    padding: 16px 16px 20px;
+  }
+  .auth-body {
+    padding: 16px;
+  }
+  .auth-hero-title {
+    font-size: 18px;
+  }
+  .auth-crest {
+    width: 48px;
+    height: 48px;
   }
 }
 
