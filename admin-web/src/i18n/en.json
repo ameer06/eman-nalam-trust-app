@@ -1,0 +1,80 @@
+{
+  "brand": {
+    "title": "EMAN NALAM",
+    "subtitle": "Emaniya Mottukal Admin Portal",
+    "protoBadge": "Prototype Mode • Sample Data",
+    "liveBadge": "Connected • Spring Boot API"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "members": "Members",
+    "subscriptions": "Subscriptions",
+    "donations": "Donations & Funds",
+    "welfare": "Welfare Queue",
+    "events": "Events & Volunteers",
+    "reports": "Reports & Export",
+    "assistant": "AI Trust Assistant"
+  },
+  "common": {
+    "loading": "Loading trust records...",
+    "empty": "No matching records found.",
+    "error": "Unable to load data. Check connection and retry.",
+    "retry": "Retry",
+    "signOut": "Sign Out",
+    "verified": "Verified",
+    "pending": "Pending",
+    "exportCsv": "Export CSV",
+    "previewState": "UI State"
+  },
+  "auth": {
+    "title": "Trust Administrator Sign In",
+    "subtitle": "Access Emaniya Mottukal operations, approvals, and financial transparency.",
+    "email": "Administrator Email",
+    "password": "Password",
+    "signInLive": "Sign In via API",
+    "signInProto": "Enter Prototype Admin Portal",
+    "error": "Invalid credentials or backend unavailable."
+  },
+  "dashboard": {
+    "kpiMembers": "Total Members",
+    "kpiSubscriptions": "Active Subscriptions",
+    "kpiDonations": "Total Donations",
+    "kpiPendingWelfare": "Pending Welfare",
+    "kpiEvents": "Upcoming Events",
+    "kpiVolunteers": "Volunteer Stats",
+    "monthlyChartTitle": "Monthly Donation & Welfare Chart (INR)",
+    "growthChartTitle": "Membership Growth Trend",
+    "subStatsTitle": "Subscription Statistics",
+    "welfareStatsTitle": "Welfare Application Statistics",
+    "fundChartTitle": "Fund Allocation Share",
+    "pendingApprovals": "Pending Member & Welfare Approvals",
+    "recentActivities": "Recent Trust Activities"
+  },
+  "members": {
+    "addMember": "Register Member",
+    "verify": "Verify",
+    "searchPlaceholder": "Search name, code, city..."
+  },
+  "subscriptions": {
+    "markPaid": "Mark Paid (Receipt)"
+  },
+  "welfare": {
+    "review": "Review",
+    "approve": "Approve",
+    "disburse": "Mark Disbursed"
+  },
+  "events": {
+    "createEvent": "New Event / Circular"
+  },
+  "assistant": {
+    "title": "AI Trust Assistant (Prototype)",
+    "simulatedBadge": "Simulated AI • Sample Data Only",
+    "readOnlyBadge": "Read-Only Mode",
+    "disclaimer": "Predefined answers computed locally from sample Trust records — not connected to a live LLM or backend. Administrative mutations (approvals, rejections, financial edits) are strictly disabled.",
+    "suggestedTitle": "Sample Trust Questions & Guardrail Test",
+    "adminSender": "Administrator",
+    "assistantSender": "AI Trust Assistant",
+    "inputPlaceholder": "Ask about members, monthly donations, pending welfare, overdue subscriptions, or events...",
+    "send": "Ask"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "expo": {
+    "name": "EMAN NALAM",
+    "slug": "eman-nalam",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "primaryColor": "#0F6B4E",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#073B2B"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "org.emaniyamottukal.emannalam"
+    },
+    "android": {
+      "package": "org.emaniyamottukal.emannalam",
+      "adaptiveIcon": {
+        "backgroundColor": "#073B2B",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "name": "EMAN NALAM — Emaniya Mottukal",
+      "themeColor": "#0F6B4E",
+      "backgroundColor": "#073B2B"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+
+# Build & bundle outputs
+dist/
+build/
+web-build/
+.expo/
+*.tsbuildinfo
+
+# Backend Maven outputs
+target/
+*.jar
+*.war
+*.class
+
+# Local environment secrets (keep .env.example committed)
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Keystores & certificates
+*.jks
+*.p8
+*.p12
+*.key
+*.pem
+*.mobileprovision
+
+# Logs & OS / IDE files
+*.log
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+.DS_Store
+Thumbs.db
+.idea/
+*.iml
+.vscode/
+.claude/
