@@ -53,6 +53,9 @@ export interface NewMemberInput {
   role: UserRole;
   tier: MembershipTier;
   bloodGroup?: string;
+  address?: string;
+  emergencyContactName?: string;
+  emergencyContactPhone?: string;
   initialStatus?: MemberStatus;
 }
 
@@ -65,6 +68,9 @@ export type UpdateMemberInput = Partial<
     | 'cityTa'
     | 'phone'
     | 'email'
+    | 'address'
+    | 'emergencyContactName'
+    | 'emergencyContactPhone'
     | 'role'
     | 'tier'
     | 'bloodGroup'
@@ -375,6 +381,11 @@ export const TrustDataProvider: React.FC<{ children: React.ReactNode }> = ({
               cityTa: updates.cityTa ?? current?.cityTa,
               phone: updates.phone ?? current?.phone ?? '',
               bloodGroup: updates.bloodGroup ?? current?.bloodGroup,
+              address: updates.address ?? current?.address,
+              emergencyContactName:
+                updates.emergencyContactName ?? current?.emergencyContactName,
+              emergencyContactPhone:
+                updates.emergencyContactPhone ?? current?.emergencyContactPhone,
             },
             token
           )
@@ -408,6 +419,9 @@ export const TrustDataProvider: React.FC<{ children: React.ReactNode }> = ({
             phone: input.phone.trim(),
             email: input.email.trim(),
             bloodGroup: input.bloodGroup ?? 'O+',
+            address: input.address?.trim() || undefined,
+            emergencyContactName: input.emergencyContactName?.trim() || undefined,
+            emergencyContactPhone: input.emergencyContactPhone?.trim() || undefined,
           },
           token
         )
@@ -433,6 +447,9 @@ export const TrustDataProvider: React.FC<{ children: React.ReactNode }> = ({
       cityTa: input.city.trim(),
       phone: input.phone.trim(),
       email: input.email.trim(),
+      address: input.address?.trim() || input.city.trim(),
+      emergencyContactName: input.emergencyContactName?.trim() || undefined,
+      emergencyContactPhone: input.emergencyContactPhone?.trim() || undefined,
       joinedDate: new Date().toISOString().slice(0, 10),
       validUntil: '2027-12-31',
       bloodGroup: input.bloodGroup ?? 'O+',

@@ -54,7 +54,10 @@ export const MembersScreen: React.FC = () => {
   const [fullName, setFullName] = useState('');
   const [fullNameTa, setFullNameTa] = useState('');
   const [city, setCity] = useState('');
+  const [address, setAddress] = useState('');
   const [phone, setPhone] = useState('');
+  const [emergencyContactName, setEmergencyContactName] = useState('');
+  const [emergencyContactPhone, setEmergencyContactPhone] = useState('');
   const [email, setEmail] = useState('');
   const [role, setRole] = useState<UserRole>('MEMBER');
   const [tier, setTier] = useState<MembershipTier>('REGULAR');
@@ -96,7 +99,10 @@ export const MembersScreen: React.FC = () => {
     setFullName('');
     setFullNameTa('');
     setCity('');
+    setAddress('');
     setPhone('');
+    setEmergencyContactName('');
+    setEmergencyContactPhone('');
     setEmail('');
     setRole('MEMBER');
     setTier('REGULAR');
@@ -111,7 +117,10 @@ export const MembersScreen: React.FC = () => {
     setFullName(m.fullName);
     setFullNameTa(m.fullNameTa);
     setCity(m.city);
+    setAddress(m.address || '');
     setPhone(m.phone);
+    setEmergencyContactName(m.emergencyContactName || '');
+    setEmergencyContactPhone(m.emergencyContactPhone || '');
     setEmail(m.email);
     setRole(m.role);
     setTier(m.tier);
@@ -139,7 +148,10 @@ export const MembersScreen: React.FC = () => {
           fullNameTa: fullNameTa.trim() || fullName.trim(),
           city: city.trim(),
           cityTa: city.trim(),
+          address: address.trim() || undefined,
           phone: phone.trim(),
+          emergencyContactName: emergencyContactName.trim() || undefined,
+          emergencyContactPhone: emergencyContactPhone.trim() || undefined,
           email: email.trim(),
           role,
           tier,
@@ -154,7 +166,10 @@ export const MembersScreen: React.FC = () => {
         fullName,
         fullNameTa,
         city,
+        address: address.trim() || undefined,
         phone,
+        emergencyContactName: emergencyContactName.trim() || undefined,
+        emergencyContactPhone: emergencyContactPhone.trim() || undefined,
         email,
         role,
         tier,
@@ -468,6 +483,28 @@ export const MembersScreen: React.FC = () => {
                     <Text style={styles.detailValue}>{selectedMember.phone}</Text>
                   </View>
                   <View style={styles.detailRow}>
+                    <Text style={styles.detailLabel}>{t('members.addressLabel')}</Text>
+                    <Text style={styles.detailValue}>
+                      {selectedMember.address || selectedMember.city}
+                    </Text>
+                  </View>
+                  <View style={styles.detailRow}>
+                    <Text style={styles.detailLabel}>
+                      {t('members.emergencyContactNameLabel')}
+                    </Text>
+                    <Text style={styles.detailValue}>
+                      {selectedMember.emergencyContactName || '—'}
+                    </Text>
+                  </View>
+                  <View style={styles.detailRow}>
+                    <Text style={styles.detailLabel}>
+                      {t('members.emergencyContactPhoneLabel')}
+                    </Text>
+                    <Text style={styles.detailValue}>
+                      {selectedMember.emergencyContactPhone || '—'}
+                    </Text>
+                  </View>
+                  <View style={styles.detailRow}>
                     <Text style={styles.detailLabel}>{t('digitalId.bloodGroup')}</Text>
                     <Text style={styles.detailValue}>{selectedMember.bloodGroup}</Text>
                   </View>
@@ -624,12 +661,37 @@ export const MembersScreen: React.FC = () => {
                 placeholder="e.g. Salem"
               />
 
+              <Text style={styles.inputLabel}>{t('members.addressLabel')}</Text>
+              <TextInput
+                value={address}
+                onChangeText={setAddress}
+                style={styles.input}
+                placeholder="e.g. 14 Mosque Street, Salem"
+              />
+
               <Text style={styles.inputLabel}>{t('members.phoneLabel')}</Text>
               <TextInput
                 value={phone}
                 onChangeText={setPhone}
                 style={styles.input}
                 placeholder="+91 98400 00000"
+                keyboardType="phone-pad"
+              />
+
+              <Text style={styles.inputLabel}>{t('members.emergencyContactNameLabel')}</Text>
+              <TextInput
+                value={emergencyContactName}
+                onChangeText={setEmergencyContactName}
+                style={styles.input}
+                placeholder="e.g. Abdul Karim (Brother)"
+              />
+
+              <Text style={styles.inputLabel}>{t('members.emergencyContactPhoneLabel')}</Text>
+              <TextInput
+                value={emergencyContactPhone}
+                onChangeText={setEmergencyContactPhone}
+                style={styles.input}
+                placeholder="+91 98400 00001"
                 keyboardType="phone-pad"
               />
 

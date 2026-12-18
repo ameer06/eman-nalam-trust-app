@@ -38,6 +38,9 @@ export const RegistrationScreen: React.FC<Props> = ({ navigation }) => {
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [city, setCity] = useState('');
+  const [address, setAddress] = useState('');
+  const [emergencyContactName, setEmergencyContactName] = useState('');
+  const [emergencyContactPhone, setEmergencyContactPhone] = useState('');
   const [role, setRole] = useState<UserRole>('MEMBER');
   const [tier, setTier] = useState<MembershipTier>('REGULAR');
   const [password, setPassword] = useState('');
@@ -73,6 +76,9 @@ export const RegistrationScreen: React.FC<Props> = ({ navigation }) => {
           role,
           phone,
           city,
+          address: address.trim() || undefined,
+          emergencyContactName: emergencyContactName.trim() || undefined,
+          emergencyContactPhone: emergencyContactPhone.trim() || undefined,
           tier,
         });
       } catch (err) {
@@ -90,7 +96,10 @@ export const RegistrationScreen: React.FC<Props> = ({ navigation }) => {
       fullName,
       fullNameTa,
       city,
+      address: address.trim() || undefined,
       phone,
+      emergencyContactName: emergencyContactName.trim() || undefined,
+      emergencyContactPhone: emergencyContactPhone.trim() || undefined,
       email,
       role,
       tier,
@@ -107,6 +116,9 @@ export const RegistrationScreen: React.FC<Props> = ({ navigation }) => {
         phone: created.phone,
         city: created.city,
         cityTa: created.cityTa,
+        address: created.address,
+        emergencyContactName: created.emergencyContactName,
+        emergencyContactPhone: created.emergencyContactPhone,
         joinedDate: created.joinedDate,
         verified: true,
       },
@@ -190,6 +202,31 @@ export const RegistrationScreen: React.FC<Props> = ({ navigation }) => {
               onChangeText={setCity}
               style={styles.input}
               placeholder="e.g. Chennai Central"
+            />
+
+            <Text style={styles.label}>{t('members.addressLabel')}</Text>
+            <TextInput
+              value={address}
+              onChangeText={setAddress}
+              style={styles.input}
+              placeholder="e.g. 14 Mosque Street, Royapettah, Chennai"
+            />
+
+            <Text style={styles.label}>{t('members.emergencyContactNameLabel')}</Text>
+            <TextInput
+              value={emergencyContactName}
+              onChangeText={setEmergencyContactName}
+              style={styles.input}
+              placeholder="e.g. Abdul Karim (Brother)"
+            />
+
+            <Text style={styles.label}>{t('members.emergencyContactPhoneLabel')}</Text>
+            <TextInput
+              value={emergencyContactPhone}
+              onChangeText={setEmergencyContactPhone}
+              style={styles.input}
+              placeholder="+91 98400 00001"
+              keyboardType="phone-pad"
             />
 
             <Text style={styles.label}>{t('members.roleLabel')}</Text>

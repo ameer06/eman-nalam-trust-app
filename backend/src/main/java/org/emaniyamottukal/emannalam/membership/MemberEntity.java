@@ -38,6 +38,15 @@ public class MemberEntity {
     @Column(nullable = false)
     private String email;
 
+    @Column(length = 300)
+    private String address;
+
+    @Column(name = "emergency_contact_name", length = 160)
+    private String emergencyContactName;
+
+    @Column(name = "emergency_contact_phone", length = 32)
+    private String emergencyContactPhone;
+
     @Column(name = "joined_date", nullable = false)
     private String joinedDate;
 
@@ -72,6 +81,12 @@ public class MemberEntity {
     public void setPhone(String phone) { this.phone = phone; }
     public String getEmail() { return email; }
     public void setEmail(String email) { this.email = email; }
+    public String getAddress() { return address; }
+    public void setAddress(String address) { this.address = address; }
+    public String getEmergencyContactName() { return emergencyContactName; }
+    public void setEmergencyContactName(String emergencyContactName) { this.emergencyContactName = emergencyContactName; }
+    public String getEmergencyContactPhone() { return emergencyContactPhone; }
+    public void setEmergencyContactPhone(String emergencyContactPhone) { this.emergencyContactPhone = emergencyContactPhone; }
     public String getJoinedDate() { return joinedDate; }
     public void setJoinedDate(String joinedDate) { this.joinedDate = joinedDate; }
     public String getValidUntil() { return validUntil; }

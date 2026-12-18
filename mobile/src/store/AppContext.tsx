@@ -21,6 +21,9 @@ export interface RegisterBackendInput {
   phone?: string;
   city?: string;
   tier?: string;
+  address?: string;
+  emergencyContactName?: string;
+  emergencyContactPhone?: string;
 }
 
 interface AppContextValue {
@@ -40,7 +43,16 @@ interface AppContextValue {
   registerWithBackend: (input: RegisterBackendInput) => Promise<void>;
   updateCurrentProfile: (
     updates: Partial<
-      Pick<DemoUserProfile, 'phone' | 'city' | 'cityTa' | 'membershipCode'>
+      Pick<
+        DemoUserProfile,
+        | 'phone'
+        | 'city'
+        | 'cityTa'
+        | 'address'
+        | 'emergencyContactName'
+        | 'emergencyContactPhone'
+        | 'membershipCode'
+      >
     >
   ) => void;
   toggleNotificationPref: (key: keyof NotificationPreferences) => void;
@@ -67,7 +79,12 @@ function toUserRole(raw: string): UserRole {
 
 function buildProfileFromAuth(
   res: MobileAuthResponse,
-  extras?: Partial<Pick<DemoUserProfile, 'phone' | 'city' | 'fullNameTa'>>
+  extras?: Partial<
+    Pick<
+      DemoUserProfile,
+      'phone' | 'city' | 'fullNameTa' | 'address' | 'emergencyContactName' | 'emergencyContactPhone'
+    >
+  >
 ): DemoUserProfile {
   const role = toUserRole(res.role);
   const demoFallback = DEMO_PROFILES[role];
@@ -87,6 +104,11 @@ function buildProfileFromAuth(
     phone: extras?.phone || matchedDemo?.phone || '+91 98400 00000',
     city: extras?.city || matchedDemo?.city || 'Chennai Central',
     cityTa: extras?.city || matchedDemo?.cityTa || 'சென்னை மத்திய கிளை',
+    address: extras?.address || matchedDemo?.address,
+    emergencyContactName:
+      extras?.emergencyContactName || matchedDemo?.emergencyContactName,
+    emergencyContactPhone:
+      extras?.emergencyContactPhone || matchedDemo?.emergencyContactPhone,
     joinedDate: matchedDemo?.joinedDate ?? new Date().toISOString().slice(0, 10),
     verified: true,
   };
@@ -166,6 +188,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
         city: input.city?.trim() || undefined,
         phone: input.phone?.trim() || undefined,
         tier: input.tier,
+        address: input.address?.trim() || undefined,
+        emergencyContactName: input.emergencyContactName?.trim() || undefined,
+        emergencyContactPhone: input.emergencyContactPhone?.trim() || undefined,
       });
       setBackendModeState('LIVE');
       setToken(authRes.token);
@@ -174,6 +199,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
           fullNameTa: input.fullNameTa?.trim(),
           phone: input.phone?.trim(),
           city: input.city?.trim(),
+          address: input.address?.trim(),
+          emergencyContactName: input.emergencyContactName?.trim(),
+          emergencyContactPhone: input.emergencyContactPhone?.trim(),
         })
       );
     } finally {
@@ -183,7 +211,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
 
   const updateCurrentProfile = (
     updates: Partial<
-      Pick<DemoUserProfile, 'phone' | 'city' | 'cityTa' | 'membershipCode'>
+      Pick<
+        DemoUserProfile,
+        | 'phone'
+        | 'city'
+        | 'cityTa'
+        | 'address'
+        | 'emergencyContactName'
+        | 'emergencyContactPhone'
+        | 'membershipCode'
+      >
     >
   ) => {
     setUser((prev) => (prev ? { ...prev, ...updates } : null));

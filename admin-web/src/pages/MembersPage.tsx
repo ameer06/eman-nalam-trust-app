@@ -14,7 +14,10 @@ export const MembersPage: React.FC = () => {
 
   const [fullName, setFullName] = useState('');
   const [city, setCity] = useState('');
+  const [address, setAddress] = useState('');
   const [phone, setPhone] = useState('');
+  const [emergencyContactName, setEmergencyContactName] = useState('');
+  const [emergencyContactPhone, setEmergencyContactPhone] = useState('');
   const [email, setEmail] = useState('');
   const [role, setRole] = useState<MemberDto['role']>('MEMBER');
 
@@ -38,14 +41,20 @@ export const MembersPage: React.FC = () => {
       fullName: fullName.trim(),
       fullNameTa: fullName.trim(),
       city: city.trim(),
+      address: address.trim() || undefined,
       phone: phone.trim() || '+91 98400 00000',
+      emergencyContactName: emergencyContactName.trim() || undefined,
+      emergencyContactPhone: emergencyContactPhone.trim() || undefined,
       email: email.trim() || 'member@example.org',
       role,
       tier: 'REGULAR',
     });
     setFullName('');
     setCity('');
+    setAddress('');
     setPhone('');
+    setEmergencyContactName('');
+    setEmergencyContactPhone('');
     setEmail('');
     setModalOpen(false);
   };
@@ -89,7 +98,8 @@ export const MembersPage: React.FC = () => {
                   <th>Code</th>
                   <th>Member</th>
                   <th>Role</th>
-                  <th>Chapter</th>
+                  <th>Address & Contact</th>
+                  <th>Emergency Contact</th>
                   <th>Status</th>
                   <th>Action</th>
                 </tr>
@@ -107,7 +117,26 @@ export const MembersPage: React.FC = () => {
                       </div>
                     </td>
                     <td data-label="Role">{m.role}</td>
-                    <td data-label="Chapter">{m.city}</td>
+                    <td data-label="Address & Contact">
+                      <div>
+                        <strong>{m.city}</strong>
+                        <div style={{ fontSize: 12, color: 'var(--slate-500)' }}>
+                          {m.address || m.city} • {m.phone}
+                        </div>
+                      </div>
+                    </td>
+                    <td data-label="Emergency Contact">
+                      {m.emergencyContactName ? (
+                        <div>
+                          <div>{m.emergencyContactName}</div>
+                          <div style={{ fontSize: 12, color: 'var(--slate-500)' }}>
+                            {m.emergencyContactPhone || '—'}
+                          </div>
+                        </div>
+                      ) : (
+                        <span style={{ color: 'var(--slate-500)', fontSize: 12 }}>—</span>
+                      )}
+                    </td>
                     <td data-label="Status">
                       <span
                         className={`badge ${
@@ -164,9 +193,27 @@ export const MembersPage: React.FC = () => {
               />
               <input
                 className="input"
+                placeholder="Residential Address"
+                value={address}
+                onChange={(e) => setAddress(e.target.value)}
+              />
+              <input
+                className="input"
                 placeholder="Phone"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
+              />
+              <input
+                className="input"
+                placeholder="Emergency Contact Name"
+                value={emergencyContactName}
+                onChange={(e) => setEmergencyContactName(e.target.value)}
+              />
+              <input
+                className="input"
+                placeholder="Emergency Contact Phone"
+                value={emergencyContactPhone}
+                onChange={(e) => setEmergencyContactPhone(e.target.value)}
               />
               <input
                 className="input"

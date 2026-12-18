@@ -20,7 +20,10 @@ export interface MemberDto {
   tier: 'PATRON' | 'REGULAR' | 'YOUTH';
   status: 'VERIFIED' | 'PENDING' | 'INACTIVE';
   city: string;
+  address?: string;
   phone: string;
+  emergencyContactName?: string;
+  emergencyContactPhone?: string;
   email: string;
   joinedDate: string;
   subscriptionStanding: 'CURRENT' | 'DUE';

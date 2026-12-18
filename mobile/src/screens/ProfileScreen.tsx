@@ -26,6 +26,13 @@ export const ProfileScreen: React.FC = () => {
   const [editOpen, setEditOpen] = useState(false);
   const [phoneDraft, setPhoneDraft] = useState(user?.phone ?? '');
   const [cityDraft, setCityDraft] = useState(user?.city ?? '');
+  const [addressDraft, setAddressDraft] = useState(user?.address ?? '');
+  const [emergencyNameDraft, setEmergencyNameDraft] = useState(
+    user?.emergencyContactName ?? ''
+  );
+  const [emergencyPhoneDraft, setEmergencyPhoneDraft] = useState(
+    user?.emergencyContactPhone ?? ''
+  );
 
   if (!user) return null;
 
@@ -39,6 +46,9 @@ export const ProfileScreen: React.FC = () => {
   const handleOpenEdit = () => {
     setPhoneDraft(user.phone);
     setCityDraft(user.city);
+    setAddressDraft(user.address ?? '');
+    setEmergencyNameDraft(user.emergencyContactName ?? '');
+    setEmergencyPhoneDraft(user.emergencyContactPhone ?? '');
     setEditOpen(true);
   };
 
@@ -48,6 +58,9 @@ export const ProfileScreen: React.FC = () => {
         phone: phoneDraft.trim(),
         city: cityDraft.trim(),
         cityTa: cityDraft.trim(),
+        address: addressDraft.trim() || undefined,
+        emergencyContactName: emergencyNameDraft.trim() || undefined,
+        emergencyContactPhone: emergencyPhoneDraft.trim() || undefined,
       });
     }
     setEditOpen(false);
@@ -101,6 +114,21 @@ export const ProfileScreen: React.FC = () => {
               <Text style={styles.value}>
                 {language === 'ta' ? user.cityTa : user.city}
               </Text>
+            </View>
+            <View style={styles.divider} />
+            <View style={styles.row}>
+              <Text style={styles.label}>{t('members.addressLabel')}</Text>
+              <Text style={styles.value}>{user.address || user.city}</Text>
+            </View>
+            <View style={styles.divider} />
+            <View style={styles.row}>
+              <Text style={styles.label}>{t('members.emergencyContactNameLabel')}</Text>
+              <Text style={styles.value}>{user.emergencyContactName || '—'}</Text>
+            </View>
+            <View style={styles.divider} />
+            <View style={styles.row}>
+              <Text style={styles.label}>{t('members.emergencyContactPhoneLabel')}</Text>
+              <Text style={styles.value}>{user.emergencyContactPhone || '—'}</Text>
             </View>
             <View style={styles.divider} />
             <View style={styles.row}>
@@ -166,6 +194,28 @@ export const ProfileScreen: React.FC = () => {
               value={cityDraft}
               onChangeText={setCityDraft}
               style={styles.input}
+            />
+            <Text style={styles.inputLabel}>{t('members.addressLabel')}</Text>
+            <TextInput
+              value={addressDraft}
+              onChangeText={setAddressDraft}
+              style={styles.input}
+              placeholder="e.g. 14 Mosque Street, Royapettah, Chennai"
+            />
+            <Text style={styles.inputLabel}>{t('members.emergencyContactNameLabel')}</Text>
+            <TextInput
+              value={emergencyNameDraft}
+              onChangeText={setEmergencyNameDraft}
+              style={styles.input}
+              placeholder="e.g. Abdul Karim (Brother)"
+            />
+            <Text style={styles.inputLabel}>{t('members.emergencyContactPhoneLabel')}</Text>
+            <TextInput
+              value={emergencyPhoneDraft}
+              onChangeText={setEmergencyPhoneDraft}
+              style={styles.input}
+              keyboardType="phone-pad"
+              placeholder="+91 98400 00001"
             />
             <View style={styles.modalBtns}>
               <Pressable

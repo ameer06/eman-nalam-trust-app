@@ -23,6 +23,9 @@ export interface ApiMemberDto {
   cityTa?: string | null;
   phone: string;
   email: string;
+  address?: string | null;
+  emergencyContactName?: string | null;
+  emergencyContactPhone?: string | null;
   joinedDate: string;
   validUntil: string;
   bloodGroup?: string | null;
@@ -245,6 +248,9 @@ export const mobileApiClient = {
     city?: string;
     phone?: string;
     tier?: string;
+    address?: string;
+    emergencyContactName?: string;
+    emergencyContactPhone?: string;
   }): Promise<MobileAuthResponse> {
     return executeRequest<MobileAuthResponse>('/auth/register', {
       method: 'POST',

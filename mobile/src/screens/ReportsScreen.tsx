@@ -41,6 +41,12 @@ export const ReportsScreen: React.FC = () => {
     const verifiedMembers = members.filter((m) => m.status === 'VERIFIED').length;
     const paidSubs = subscriptions.filter((s) => s.status === 'PAID').length;
     const dueSubs = subscriptions.length - paidSubs;
+    const subscriptionCollectedInr = subscriptions
+      .filter((s) => s.status === 'PAID')
+      .reduce((acc, s) => acc + s.amountInr, 0);
+    const subscriptionOutstandingInr = subscriptions
+      .filter((s) => s.status !== 'PAID')
+      .reduce((acc, s) => acc + s.amountInr, 0);
     const collectionPct =
       subscriptions.length > 0
         ? Math.round((paidSubs / subscriptions.length) * 100)
@@ -86,6 +92,8 @@ export const ReportsScreen: React.FC = () => {
       verifiedMembers,
       paidSubs,
       dueSubs,
+      subscriptionCollectedInr,
+      subscriptionOutstandingInr,
       collectionPct,
       pendingWelfare,
       upcomingEvents,
@@ -319,9 +327,21 @@ export const ReportsScreen: React.FC = () => {
             </Text>
           </View>
           <View style={styles.healthRow}>
+            <Text style={styles.healthLabel}>{t('reports.subscriptionCollected')}</Text>
+            <Text style={[styles.healthVal, { color: Colors.success }]}>
+              ₹{summary.subscriptionCollectedInr.toLocaleString('en-IN')}
+            </Text>
+          </View>
+          <View style={styles.healthRow}>
             <Text style={styles.healthLabel}>{t('reports.dueLabel')}</Text>
             <Text style={[styles.healthVal, { color: Colors.warning }]}>
               {summary.dueSubs}
+            </Text>
+          </View>
+          <View style={styles.healthRow}>
+            <Text style={styles.healthLabel}>{t('reports.subscriptionOutstanding')}</Text>
+            <Text style={[styles.healthVal, { color: Colors.warning }]}>
+              ₹{summary.subscriptionOutstandingInr.toLocaleString('en-IN')}
             </Text>
           </View>
           <View style={[styles.healthRow, { borderBottomWidth: 0 }]}>

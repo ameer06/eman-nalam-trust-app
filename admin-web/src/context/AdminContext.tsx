@@ -184,7 +184,10 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({
             role: input.role,
             tier: input.tier,
             city: input.city,
+            address: input.address,
             phone: input.phone,
+            emergencyContactName: input.emergencyContactName,
+            emergencyContactPhone: input.emergencyContactPhone,
             email: input.email,
           }),
         })

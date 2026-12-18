@@ -34,7 +34,10 @@ public final class AuthDtos {
         String role,
         String city,
         String phone,
-        String tier
+        String tier,
+        String address,
+        String emergencyContactName,
+        String emergencyContactPhone
     ) {
         public RegisterRequest(
             String fullName,
@@ -43,7 +46,7 @@ public final class AuthDtos {
             String password,
             String role
         ) {
-            this(fullName, fullNameTa, email, password, role, null, null, null);
+            this(fullName, fullNameTa, email, password, role, null, null, null, null, null, null);
         }
     }
 

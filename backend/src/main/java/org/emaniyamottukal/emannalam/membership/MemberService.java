@@ -63,6 +63,9 @@ public class MemberService {
                     raw.cityTa(),
                     "Protected",
                     "protected@member",
+                    "Protected",
+                    "Protected",
+                    "Protected",
                     raw.joinedDate(),
                     raw.validUntil(),
                     raw.bloodGroup(),
@@ -131,6 +134,15 @@ public class MemberService {
         );
         entity.setPhone(req.phone().trim());
         entity.setEmail(email);
+        if (req.address() != null && !req.address().isBlank()) {
+            entity.setAddress(req.address().trim());
+        }
+        if (req.emergencyContactName() != null && !req.emergencyContactName().isBlank()) {
+            entity.setEmergencyContactName(req.emergencyContactName().trim());
+        }
+        if (req.emergencyContactPhone() != null && !req.emergencyContactPhone().isBlank()) {
+            entity.setEmergencyContactPhone(req.emergencyContactPhone().trim());
+        }
         entity.setJoinedDate(LocalDate.now().toString());
         entity.setValidUntil(LocalDate.now().plusYears(1).toString());
         entity.setBloodGroup(
@@ -155,6 +167,15 @@ public class MemberService {
             member.setCityTa(req.cityTa().trim());
         }
         member.setPhone(req.phone().trim());
+        if (req.address() != null && !req.address().isBlank()) {
+            member.setAddress(req.address().trim());
+        }
+        if (req.emergencyContactName() != null && !req.emergencyContactName().isBlank()) {
+            member.setEmergencyContactName(req.emergencyContactName().trim());
+        }
+        if (req.emergencyContactPhone() != null && !req.emergencyContactPhone().isBlank()) {
+            member.setEmergencyContactPhone(req.emergencyContactPhone().trim());
+        }
         if (req.bloodGroup() != null && !req.bloodGroup().isBlank()) {
             member.setBloodGroup(req.bloodGroup().trim().toUpperCase());
         }

@@ -37,6 +37,9 @@ export interface DemoUserProfile {
   phone: string;
   city: string;
   cityTa: string;
+  address?: string;
+  emergencyContactName?: string;
+  emergencyContactPhone?: string;
   joinedDate: string;
   verified: boolean;
 }
@@ -53,6 +56,9 @@ export interface MemberRecord {
   cityTa: string;
   phone: string;
   email: string;
+  address?: string;
+  emergencyContactName?: string;
+  emergencyContactPhone?: string;
   joinedDate: string;
   validUntil: string;
   bloodGroup: string;

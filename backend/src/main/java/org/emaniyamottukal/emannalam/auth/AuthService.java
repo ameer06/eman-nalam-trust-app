@@ -123,6 +123,15 @@ public class AuthService {
                     : "+91 98400 00000"
             );
             member.setEmail(normalizedEmail);
+            if (request.address() != null && !request.address().isBlank()) {
+                member.setAddress(request.address().trim());
+            }
+            if (request.emergencyContactName() != null && !request.emergencyContactName().isBlank()) {
+                member.setEmergencyContactName(request.emergencyContactName().trim());
+            }
+            if (request.emergencyContactPhone() != null && !request.emergencyContactPhone().isBlank()) {
+                member.setEmergencyContactPhone(request.emergencyContactPhone().trim());
+            }
             member.setJoinedDate(LocalDate.now().toString());
             member.setValidUntil(LocalDate.now().plusYears(1).toString());
             member.setBloodGroup("O+");

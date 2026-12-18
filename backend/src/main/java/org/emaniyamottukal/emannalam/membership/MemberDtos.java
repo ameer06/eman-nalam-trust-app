@@ -15,8 +15,25 @@ public final class MemberDtos {
         String cityTa,
         @NotBlank(message = "Phone is required") String phone,
         @NotBlank(message = "Email is required") @Email(message = "Valid email is required") String email,
-        String bloodGroup
-    ) {}
+        String bloodGroup,
+        String address,
+        String emergencyContactName,
+        String emergencyContactPhone
+    ) {
+        public CreateMemberRequest(
+            String fullName,
+            String fullNameTa,
+            String role,
+            String tier,
+            String city,
+            String cityTa,
+            String phone,
+            String email,
+            String bloodGroup
+        ) {
+            this(fullName, fullNameTa, role, tier, city, cityTa, phone, email, bloodGroup, null, null, null);
+        }
+    }
 
     public record UpdateMemberRequest(
         @NotBlank(message = "Full name is required") String fullName,
@@ -25,8 +42,23 @@ public final class MemberDtos {
         @NotBlank(message = "City is required") String city,
         String cityTa,
         @NotBlank(message = "Phone is required") String phone,
-        String bloodGroup
-    ) {}
+        String bloodGroup,
+        String address,
+        String emergencyContactName,
+        String emergencyContactPhone
+    ) {
+        public UpdateMemberRequest(
+            String fullName,
+            String fullNameTa,
+            String tier,
+            String city,
+            String cityTa,
+            String phone,
+            String bloodGroup
+        ) {
+            this(fullName, fullNameTa, tier, city, cityTa, phone, bloodGroup, null, null, null);
+        }
+    }
 
     public record MemberResponse(
         String id,
@@ -40,6 +72,9 @@ public final class MemberDtos {
         String cityTa,
         String phone,
         String email,
+        String address,
+        String emergencyContactName,
+        String emergencyContactPhone,
         String joinedDate,
         String validUntil,
         String bloodGroup,
@@ -58,6 +93,9 @@ public final class MemberDtos {
                 m.getCityTa(),
                 m.getPhone(),
                 m.getEmail(),
+                m.getAddress(),
+                m.getEmergencyContactName(),
+                m.getEmergencyContactPhone(),
                 m.getJoinedDate(),
                 m.getValidUntil(),
                 m.getBloodGroup(),
